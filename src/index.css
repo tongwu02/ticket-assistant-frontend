@@ -1,0 +1,131 @@
+:root{
+  --bg: #f7f8fb;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --radius: 10px;
+}
+
+*{box-sizing:border-box}
+html,body,#root{height:100%;}
+/* ensure the page fills viewport so background behaves predictably */
+html, body { min-height: 100vh; }
+body{
+  margin:0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  /* fixed gradient so it stays visually stable while scrolling */
+  background: linear-gradient(180deg, var(--bg), #ffffff) fixed no-repeat center/cover;
+  color: #111827;
+  -webkit-font-smoothing:antialiased;
+}
+
+.app-container{
+  max-width: 980px;
+  margin: 28px auto;
+  padding: 20px;
+}
+
+.app-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:18px;
+}
+
+.app-header h1{
+  margin:0;
+  font-size:20px;
+}
+
+.app-nav{
+  display:flex;
+  gap:12px;
+}
+
+.app-nav a{
+  text-decoration:none;
+  color:var(--muted);
+  padding:6px 10px;
+  border-radius:8px;
+}
+
+.app-nav a.active{
+  color:var(--accent);
+  font-weight:600;
+  background: rgba(37,99,235,0.06);
+}
+
+.app-main{
+  background:transparent;
+}
+
+/* Inputs, buttons */
+input, textarea{
+  border:1px solid #e6e9ef;
+  padding:8px 10px;
+  border-radius:8px;
+  outline:none;
+  font-size:14px;
+}
+
+input:focus, textarea:focus{
+  border-color: rgba(37,99,235,0.8);
+  box-shadow: 0 0 0 4px rgba(37,99,235,0.06);
+}
+
+button{
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding:8px 12px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+button:disabled{opacity:0.6;cursor:not-allowed}
+
+/* Ticket card */
+.ticket-card{
+  background: var(--card);
+  border-radius: var(--radius);
+  padding:14px;
+  margin-bottom:12px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  border: 1px solid rgba(15,23,42,0.04);
+}
+
+.ticket-title{font-size:15px;display:flex;align-items:center;gap:8px}
+.ticket-title{display:flex;align-items:flex-start;gap:12px}
+.ticket-title-text{font-size:18px;font-weight:600;color:#0f172a}
+.ticket-meta{color:var(--muted);font-size:12px;margin-top:4px}
+.ticket-desc{margin-top:10px;white-space:pre-wrap;color:#111827;font-size:14px}
+
+.pill{
+  display:inline-block;
+  font-size:12px;
+  padding:2px 8px;
+  border-radius:999px;
+  background:#f3f4f6;
+  margin-left:8px;
+}
+
+/* category pill */
+.pill.category{background:#eef2ff;color:#3730a3;font-weight:600}
+.pill .cat-emoji{margin-right:6px}
+
+/* priority variants */
+.pill.priority-low{background:#ecfdf5;color:#166534;font-weight:700}
+.pill.priority-medium{background:#fffbeb;color:#92400e;font-weight:700}
+.pill.priority-high{background:#fff7ed;color:#c2410c;font-weight:700}
+.pill.priority-urgent{background:#fff1f2;color:#9f1239;font-weight:700}
+.pill.priority-none{background:#f3f4f6;color:#374151}
+
+h3{margin-top:0}
+
+/* small responsive */
+@media (max-width:640px){
+  .app-container{padding:12px;margin:14px}
+  .ticket-desc{font-size:14px}
+}
